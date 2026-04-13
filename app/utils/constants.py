@@ -1,0 +1,30 @@
+"""Core constants for the IAS emulator."""
+
+from __future__ import annotations
+
+WORD_BITS = 40
+HALF_WORD_BITS = 20
+OPCODE_BITS = 8
+ADDRESS_BITS = 12
+
+WORD_MASK = (1 << WORD_BITS) - 1
+HALF_WORD_MASK = (1 << HALF_WORD_BITS) - 1
+OPCODE_MASK = (1 << OPCODE_BITS) - 1
+ADDRESS_MASK = (1 << ADDRESS_BITS) - 1
+
+MEMORY_SIZE = 4096
+
+SIGNED_WORD_MIN = -(1 << (WORD_BITS - 1))
+SIGNED_WORD_MAX = (1 << (WORD_BITS - 1)) - 1
+
+REGISTER_WIDTHS = {
+    "AC": WORD_BITS,
+    "MQ": WORD_BITS,
+    "MBR": WORD_BITS,
+    "MAR": ADDRESS_BITS,
+    "IR": OPCODE_BITS,
+    "IBR": HALF_WORD_BITS,
+    "PC": ADDRESS_BITS,
+}
+
+SIGNED_REGISTERS = {"AC", "MQ", "MBR"}
